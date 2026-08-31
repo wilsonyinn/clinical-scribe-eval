@@ -1,0 +1,44 @@
+name: eval
+
+# The point of this file: a prompt change that raises the hallucination rate
+# fails CI exactly like a broken unit test, because that is what it is.
+
+on: [push, pull_request]
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+
+      # Evaluator correctness first. If the matcher is broken, the eval numbers
+      # below are meaningless and there is no point running them.
+      - name: unit tests
+        run: pytest -q
+
+      - name: gold set integrity
+        run: python data/build_gold.py && git diff --exit-code data/gold/
+
+      # Offline baseline: always runs, no secrets required, so forks and
+      # dependabot PRs still get signal.
+      - name: baseline eval
+        run: python scripts/run_eval.py --system baseline
+
+      # Real pipeline, gated. Skipped when the key is absent rather than failing.
+      - name: pipeline eval (gated)
+        if: ${{ github.event_name == 'push' && env.ANTHROPIC_API_KEY != '' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/run_eval.py --system pipeline --compare baseline --gate
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: |
+            eval_report.md
+            eval_results.json

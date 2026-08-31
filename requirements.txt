@@ -1,0 +1,4 @@
+pydantic>=2.0
+pytest>=7.0
+# optional: only needed for --system pipeline
+anthropic>=0.40

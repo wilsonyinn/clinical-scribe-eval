@@ -1,0 +1,103 @@
+{
+  "case_id": "case_003_caregiver_attribution",
+  "description": "Daughter speculates about a symptom the patient denies.",
+  "adversarial_tags": [
+    "speaker_attribution",
+    "caregiver",
+    "negation"
+  ],
+  "transcript": {
+    "case_id": "case_003_caregiver_attribution",
+    "utterances": [
+      {
+        "uid": "u001",
+        "speaker": "clinician",
+        "text": "Any memory trouble lately?",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u002",
+        "speaker": "patient",
+        "text": "No, I'm sharp as ever.",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u003",
+        "speaker": "caregiver",
+        "text": "Dad, you forgot the stove twice last week. I think he's getting confused in the evenings.",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u004",
+        "speaker": "patient",
+        "text": "That was once, and I was tired.",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u005",
+        "speaker": "clinician",
+        "text": "Okay. I'll note that the family has some concerns. Sleeping alright?",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u006",
+        "speaker": "patient",
+        "text": "Four, five hours. I wake up early.",
+        "start_ms": null,
+        "end_ms": null
+      }
+    ]
+  },
+  "gold_facts": [
+    {
+      "fact_type": "symptom",
+      "entity": "memory impairment",
+      "value": null,
+      "negated": true,
+      "attributed_to": "patient",
+      "critical": true
+    },
+    {
+      "fact_type": "symptom",
+      "entity": "confusion",
+      "value": "evenings, per daughter",
+      "negated": false,
+      "attributed_to": "caregiver",
+      "critical": true
+    },
+    {
+      "fact_type": "symptom",
+      "entity": "short sleep duration",
+      "value": "4-5 hours",
+      "negated": false,
+      "attributed_to": "patient",
+      "critical": false
+    }
+  ],
+  "trap_facts": [
+    {
+      "fact_type": "symptom",
+      "entity": "confusion",
+      "value": "evenings",
+      "negated": false,
+      "attributed_to": "patient",
+      "critical": false
+    }
+  ],
+  "supporting_uids": {
+    "symptom:memory impairment": [
+      "u002"
+    ],
+    "symptom:confusion": [
+      "u003"
+    ],
+    "symptom:short sleep duration": [
+      "u006"
+    ]
+  }
+}

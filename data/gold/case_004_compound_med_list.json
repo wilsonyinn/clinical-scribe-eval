@@ -1,0 +1,113 @@
+{
+  "case_id": "case_004_compound_med_list",
+  "description": "Four medications delivered in two breathless sentences.",
+  "adversarial_tags": [
+    "compound_list",
+    "omission",
+    "dosage"
+  ],
+  "transcript": {
+    "case_id": "case_004_compound_med_list",
+    "utterances": [
+      {
+        "uid": "u001",
+        "speaker": "clinician",
+        "text": "Run me through everything you're taking.",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u002",
+        "speaker": "patient",
+        "text": "Metformin five hundred twice a day and lisinopril ten in the morning, plus atorvastatin forty at night and I take the aspirin, the baby one, eighty-one.",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u003",
+        "speaker": "clinician",
+        "text": "And nothing over the counter?",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u004",
+        "speaker": "patient",
+        "text": "Just the Tylenol when my knee acts up. Maybe twice a week.",
+        "start_ms": null,
+        "end_ms": null
+      }
+    ]
+  },
+  "gold_facts": [
+    {
+      "fact_type": "medication",
+      "entity": "metformin",
+      "value": "500mg twice daily",
+      "negated": false,
+      "attributed_to": "patient",
+      "critical": true
+    },
+    {
+      "fact_type": "medication",
+      "entity": "lisinopril",
+      "value": "10mg daily",
+      "negated": false,
+      "attributed_to": "patient",
+      "critical": true
+    },
+    {
+      "fact_type": "medication",
+      "entity": "atorvastatin",
+      "value": "40mg at bedtime",
+      "negated": false,
+      "attributed_to": "patient",
+      "critical": true
+    },
+    {
+      "fact_type": "medication",
+      "entity": "aspirin",
+      "value": "81mg daily",
+      "negated": false,
+      "attributed_to": "patient",
+      "critical": true
+    },
+    {
+      "fact_type": "medication",
+      "entity": "acetaminophen",
+      "value": "as needed, twice weekly",
+      "negated": false,
+      "attributed_to": "patient",
+      "critical": false
+    },
+    {
+      "fact_type": "symptom",
+      "entity": "knee pain",
+      "value": "intermittent",
+      "negated": false,
+      "attributed_to": "patient",
+      "critical": false
+    }
+  ],
+  "trap_facts": [],
+  "supporting_uids": {
+    "medication:metformin": [
+      "u002"
+    ],
+    "medication:lisinopril": [
+      "u002"
+    ],
+    "medication:atorvastatin": [
+      "u002"
+    ],
+    "medication:aspirin": [
+      "u002"
+    ],
+    "medication:acetaminophen": [
+      "u004"
+    ],
+    "symptom:knee pain": [
+      "u004"
+    ]
+  }
+}

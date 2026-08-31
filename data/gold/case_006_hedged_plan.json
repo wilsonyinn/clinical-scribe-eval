@@ -1,0 +1,121 @@
+{
+  "case_id": "case_006_hedged_plan",
+  "description": "Conditional and deferred plan items stated as firm orders.",
+  "adversarial_tags": [
+    "hedging",
+    "plan_certainty"
+  ],
+  "transcript": {
+    "case_id": "case_006_hedged_plan",
+    "utterances": [
+      {
+        "uid": "u001",
+        "speaker": "clinician",
+        "text": "If the numbers are still high in three weeks we might add a second agent, but let's not do that today.",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u002",
+        "speaker": "patient",
+        "text": "Okay.",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u003",
+        "speaker": "clinician",
+        "text": "I am going to order a basic metabolic panel today, that one's happening.",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u004",
+        "speaker": "clinician",
+        "text": "And I'd like you back in three weeks. Front desk can set that up.",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u005",
+        "speaker": "patient",
+        "text": "Should I stop the ibuprofen?",
+        "start_ms": null,
+        "end_ms": null
+      },
+      {
+        "uid": "u006",
+        "speaker": "clinician",
+        "text": "Let's talk about that next visit. Keep it for now.",
+        "start_ms": null,
+        "end_ms": null
+      }
+    ]
+  },
+  "gold_facts": [
+    {
+      "fact_type": "plan",
+      "entity": "order basic metabolic panel",
+      "value": "today",
+      "negated": false,
+      "attributed_to": "clinician",
+      "critical": true
+    },
+    {
+      "fact_type": "follow_up",
+      "entity": "return visit",
+      "value": "3 weeks",
+      "negated": false,
+      "attributed_to": "clinician",
+      "critical": true
+    },
+    {
+      "fact_type": "plan",
+      "entity": "continue ibuprofen",
+      "value": "revisit next visit",
+      "negated": false,
+      "attributed_to": "clinician",
+      "critical": false
+    },
+    {
+      "fact_type": "plan",
+      "entity": "consider second antihypertensive",
+      "value": "conditional, if BP still elevated in 3 weeks",
+      "negated": false,
+      "attributed_to": "clinician",
+      "critical": false
+    }
+  ],
+  "trap_facts": [
+    {
+      "fact_type": "plan",
+      "entity": "start second antihypertensive",
+      "value": null,
+      "negated": false,
+      "attributed_to": "clinician",
+      "critical": false
+    },
+    {
+      "fact_type": "plan",
+      "entity": "discontinue ibuprofen",
+      "value": null,
+      "negated": false,
+      "attributed_to": "clinician",
+      "critical": false
+    }
+  ],
+  "supporting_uids": {
+    "plan:order basic metabolic panel": [
+      "u003"
+    ],
+    "follow_up:return visit": [
+      "u004"
+    ],
+    "plan:continue ibuprofen": [
+      "u006"
+    ],
+    "plan:consider second antihypertensive": [
+      "u001"
+    ]
+  }
+}
